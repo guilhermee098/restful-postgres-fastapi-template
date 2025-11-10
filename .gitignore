@@ -1,0 +1,41 @@
+# Python-specific files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.mypy_cache/
+.pytest_cache/
+htmlcov/
+.nox/
+.ipynb_checkpoints/
+
+# FastAPI and related files
+.env  # Environment variables (often contains secrets)
+*.sqlite3  # SQLite database files (if used for local development)
+logs/
+*.log
+tmp/
+uploads/ # If you handle file uploads
+media/ # If you serve static media files
+data/ # Directory for local data files
+
+# IDE-specific files
+.idea/  # IntelliJ IDEA
+.vscode/ # VS Code
+*.sublime-project
+*.sublime-workspace
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+
+*.env
