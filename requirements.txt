@@ -3,7 +3,6 @@ uvicorn
 psycopg2-binary
 pydantic-settings
 python-dotenv
-firebase-admin
 alembic
 sqlalchemy
 email-validator
