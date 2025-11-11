@@ -14,22 +14,6 @@ class UserRepository(BaseRepository[User]):
 
     def email_exists(self, email: str) -> bool:
         return self.db.query(User).filter(User.email == email).count() > 0
-
-    def create_user(self, name: str, email: str) -> User:
-        user = User(name=name, email=email )
-        return self.create(user)
-
-    def update_user(self, id: int, name: Optional[str] = None, email: Optional[str] = None) -> Optional[User]:
-        update_data = {}
-        if name is not None:
-            update_data["name"] = name
-        if email is not None:
-            update_data["email"] = email
-
-        return self.update(id, update_data)
-
-    def delete_user(self, id: int) -> bool:
-        return self.delete(id)
     
     def get_user_by_id(self, id: int) -> Optional[User]:
         return self.get_by_id(id)
