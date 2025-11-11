@@ -21,12 +21,12 @@ class UserService:
                 name=user_create.name,
                 email=user_create.email
             )
-            created_user = self.user_repo.create_user(user)
+            created_user = self.user_repo.create(user)
 
             return UserResponse.model_validate(created_user)
             
         except IntegrityError as e: 
-            raise ValueError(f"Database error: Unable to create user. Cause: {e}")
+            raise ValueError("Database error: Unable to create user.") from e
         
     def get_user_by_id(self, user_id: int) -> UserResponse:
         user = self.user_repo.get_user_by_id(user_id)
@@ -45,6 +45,10 @@ class UserService:
         return UserResponse.model_validate(user)
 
     def get_all_users(self, skip: int = 0, limit: int = 100) -> List[UserResponse]:
+
+        if limit > 100:
+            limit = 100
+
         users = self.user_repo.get_all_users(skip, limit)
 
         return [UserResponse.model_validate(user) for user in users]
@@ -70,17 +74,17 @@ class UserService:
             return UserResponse.model_validate(existing_user)
         
         try:
-            updated_user = self.user_repo.update_user(user_id, update_data)
+            updated_user = self.user_repo.update(user_id, update_data)
 
             if not updated_user:
                 return None
             
             return UserResponse.model_validate(updated_user)
         except IntegrityError as e:
-            raise ValueError(f"Database error: Unable to update user. Cause: {e}")
+            raise ValueError("Database error: Unable to update user.") from e
 
     def delete_user(self, user_id: int) -> bool:
-        return self.user_repo.delete_user(user_id)
+        return self.user_repo.delete(user_id)
 
     def get_user_count(self) -> int:
         return self.user_repo.count()
